@@ -1,2 +1,3 @@
 index.html linguist-generated
 skills.html linguist-generated
+*.rs linguist-language=Rust linguist-detectable=true
