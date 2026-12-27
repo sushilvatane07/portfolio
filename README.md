@@ -1,6 +1,6 @@
 # SushilVatane.dev — Personal Portfolio
 
-A fast, lightweight, and fully responsive personal portfolio website  Built with vanilla HTML5, CSS3, and JavaScript with zero external framework dependencies.
+A fast, lightweight, and fully responsive personal portfolio website  Built with HTML5, CSS3, and Rust compiled to WebAssembly.
 
 ---
 
@@ -12,7 +12,7 @@ A fast, lightweight, and fully responsive personal portfolio website  Built with
 * **Hash-Based SPA Routing & Dedicated Pages:**
   * Dynamic in-page views for `#resume`, `#project-etl`, `#project-trustme`, `#project-mysterysql`, `#project-resumeit`, and `#experience-details`.
   * Dedicated `skills.html` page providing a complete technical proficiency matrix and project-to-skill mapping.
-* **Universal Resume PDF Download:** Direct download support for `SushilVatane_Resume.pdf` with an embedded Base64 `Blob` fallback so downloads work both on live web servers and when opened locally via `file://`.
+* **Universal Resume PDF Download:** Direct download support for `SushilVatane_Resume.pdf`.
 * **Responsive Across All Devices:**
   * **Desktop & Ultra-Wide (`1280px+`):** Two-column layout with main content and profile sidebar.
   * **Tablets (`601px – 860px`):** Full-width main column with a side-by-side 2-column profile/notice footer grid.
@@ -28,7 +28,9 @@ A fast, lightweight, and fully responsive personal portfolio website  Built with
 ├── index.html                # Main portfolio page (About, Projects, Experience, Education, Skills, Resume view)
 ├── skills.html               # Dedicated "All Skills & Technical Proficiencies" page
 ├── styles.css                # Responsive stylesheet, light/dark theme variables, mobile card tables, print styles
-├── script.js                 # i18n translations (EN/HI/ES), hash router, theme toggle, and PDF download handler
+├── src/lib.rs                # Rust (WebAssembly): language switch, hash router, theme toggle
+├── data/content.json         # Translations and project page content
+├── pkg/                      # Compiled WebAssembly and loader (generated)
 ├── SushilVatane_Resume.pdf   # Official downloadable PDF resume
 └── README.md                 # Project documentation
 ```
@@ -53,3 +55,14 @@ This portfolio can be hosted for free on any static hosting provider:
 * **Email:** [sushilwatane8698@gmail.com](mailto:sushilwatane8698@gmail.com)
 * **GitHub:** [github.com/sushilvatane07](https://github.com/sushilvatane07)
 * **LinkedIn:** [linkedin.com/in/sushilvatane](https://www.linkedin.com/in/sushilvatane)
+
+## Build
+
+```sh
+rustup target add wasm32-unknown-unknown
+cargo install wasm-bindgen-cli --version 0.2.100
+cargo build --release --target wasm32-unknown-unknown
+wasm-bindgen --target web --no-typescript --out-dir pkg target/wasm32-unknown-unknown/release/portfolio.wasm
+```
+
+Preview with `python3 -m http.server` (WebAssembly does not load from `file://`).
